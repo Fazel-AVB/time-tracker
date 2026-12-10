@@ -17,8 +17,6 @@ from datetime import date, timedelta
 from pathlib import Path
 from typing import Optional
 
-import pandas as pd
-
 from tracker.analytics import (
     _DAY_ABBR,
     aggregate_by_label,
@@ -255,6 +253,7 @@ def delete_subject(db: TimesheetDB, subject_id: int) -> None:
 
 def week_table_xlsx(db: TimesheetDB, week_start: date) -> bytes:
     """The table as shown (rows without hours included) as an Excel file."""
+    import pandas as pd
     view = week_table(db, week_start)
     df = pd.DataFrame(
         [{"Subject": r["name"], "Low Label": r["low"], "High Label": r["high"],
@@ -311,6 +310,7 @@ def delete_entry(db: TimesheetDB, entry_id: int) -> None:
 
 def week_report(db: TimesheetDB, week_start: date, level: str = "high", history_weeks: int = 8) -> dict:
     """Numbers and chart data for the Weekly Report tab."""
+    import pandas as pd
     if level not in ("high", "low"):
         raise UserError("level must be high or low")
     if not 2 <= history_weeks <= 26:

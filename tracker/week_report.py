@@ -14,8 +14,6 @@ from datetime import date, timedelta
 from pathlib import Path
 from typing import Iterable, List, Optional
 
-import pandas as pd
-
 from tracker.analytics import (
     _DAY_ABBR,
     aggregate_by_label,
@@ -80,6 +78,7 @@ def build_week_report_xlsx(
     Sheets: Weekly Table, By High Label, By Low Label, By Subject, Entries,
     and Reflection / Goals when there is something to put in them.
     """
+    import pandas as pd
     goals = goals or []
     outcomes = outcomes or {}
 

@@ -26,9 +26,6 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 from typing import Optional
 
-import openpyxl
-from openpyxl.utils.exceptions import InvalidFileException
-
 from tracker.analytics import _DAY_ABBR, week_monday
 
 # Column names as week_report.build_week_report_xlsx and service.week_table_xlsx write them.
@@ -113,6 +110,8 @@ def _to_date(v) -> Optional[date]:
 
 
 def _sheets(data: bytes) -> dict[str, list[tuple]]:
+    import openpyxl
+    from openpyxl.utils.exceptions import InvalidFileException
     try:
         wb = openpyxl.load_workbook(io.BytesIO(data), read_only=True, data_only=True)
     except (zipfile.BadZipFile, InvalidFileException, KeyError, OSError) as e:

@@ -70,14 +70,16 @@ def _redirect_output_if_no_console() -> None:
 def main(port: int = DEFAULT_PORT, open_browser: bool = True) -> None:
     # Checked before touching gui.log: a second launch must not truncate the
     # log of the instance that is already running.
-    if _existing_app(port):
+    # Port first: on Windows a ping to a closed port waits out its whole 1 s timeout.
+    free = _port_free(port)
+    if not free and _existing_app(port):
         if open_browser:
             webbrowser.open(f"http://127.0.0.1:{port}/")
         if sys.stdout is not None:
             print(f"Time Tracker is already running at http://127.0.0.1:{port}/")
         return
     _redirect_output_if_no_console()
-    if not _port_free(port):
+    if not free:
         port = _free_port()  # something else uses the port; any free one works
 
     import logging
@@ -122,7 +124,7 @@ def main(port: int = DEFAULT_PORT, open_browser: bool = True) -> None:
     print(f"Time Tracker running at {url}  (Ctrl+C or the Quit button to stop)")
     print(f"Data: {paths.db_path()}")
     if open_browser:
-        threading.Timer(0.5, webbrowser.open, args=(url,)).start()
+        threading.Timer(0, webbrowser.open, args=(url,)).start()
     try:
         server.serve_forever()
     except KeyboardInterrupt:

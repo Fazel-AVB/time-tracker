@@ -7,8 +7,6 @@ from __future__ import annotations
 from datetime import date, timedelta
 from typing import List, Optional
 
-import pandas as pd
-
 from tracker.models import Goal, TimeEntry
 
 
@@ -37,6 +35,7 @@ def fmt_hours(h: float) -> str:
 
 def entries_to_df(entries: List[TimeEntry]) -> pd.DataFrame:
     """Convert a list of TimeEntry objects to a flat DataFrame."""
+    import pandas as pd
     if not entries:
         return pd.DataFrame(columns=[
             "id", "date", "subject_id", "subject_name",
@@ -67,6 +66,7 @@ def week_pivot(entries: List[TimeEntry], week_start: date) -> pd.DataFrame:
     Produce a pivot table with one row per (subject, labels) and columns
     for each weekday.  Used by the weekly activity table page.
     """
+    import pandas as pd
     day_map = {week_start + timedelta(days=i): _DAY_ABBR[i] for i in range(7)}
 
     if not entries:
@@ -128,6 +128,7 @@ def aggregate_by_label(entries: List[TimeEntry], level: str = "high") -> pd.Data
     level: "high" or "low"
     Returns DataFrame with columns [label, total_hours].
     """
+    import pandas as pd
     if not entries:
         return pd.DataFrame(columns=["label", "total_hours"])
 
@@ -143,6 +144,7 @@ def aggregate_by_subject(entries: List[TimeEntry]) -> pd.DataFrame:
     Total hours per subject for a list of entries.
     Returns DataFrame with columns [subject_name, total_hours].
     """
+    import pandas as pd
     if not entries:
         return pd.DataFrame(columns=["subject_name", "total_hours"])
 
@@ -157,6 +159,7 @@ def weekly_totals_over_range(entries: List[TimeEntry]) -> pd.DataFrame:
     Total hours per week over a multi-week entry list.
     Returns DataFrame with columns [week_start, total_hours].
     """
+    import pandas as pd
     if not entries:
         return pd.DataFrame(columns=["week_start", "total_hours"])
 
@@ -173,6 +176,7 @@ def label_averages_over_range(entries: List[TimeEntry], level: str = "high") -> 
     Weeks with zero hours for a label are counted as 0 in the average.
     Returns DataFrame with columns [label, avg_hours_per_week, n_weeks].
     """
+    import pandas as pd
     if not entries:
         return pd.DataFrame(columns=["label", "avg_hours_per_week", "n_weeks"])
 
@@ -269,6 +273,7 @@ def narrative_summary(
     Generate a short plain-text narrative for the weekly report.
     avg_df: output of label_averages_over_range (may be None if no history).
     """
+    import pandas as pd
     if not entries:
         return "No time entries recorded for this week."
 
